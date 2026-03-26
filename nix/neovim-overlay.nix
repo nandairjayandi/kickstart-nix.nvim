@@ -29,6 +29,7 @@ with final.pkgs.lib; let
   #   ...
   # }
   all-plugins = with pkgs.vimPlugins; [
+    lz-n
     mini-pairs
   ];
 

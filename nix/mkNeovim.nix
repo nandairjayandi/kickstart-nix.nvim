@@ -122,7 +122,7 @@ with lib;
     initLua =
       ''
         -- prepend lua directory
-        vim.opt.rtp:prepend('${nvimRtp}/lua')
+        vim.opt.rtp:prepend('${nvimRtp}')
       ''
       # Wrap init.lua
       + (builtins.readFile ../nvim/init.lua)
@@ -204,14 +204,14 @@ with lib;
     
     neovim-wrapped = wrapNeovimUnstable neovim-unwrapped {
       inherit viAlias vimAlias;
-        luaRcContent = initLua;
+      luaRcContent = initLua;
       plugins = normalizedPlugins;
-        wrapperArgs =
+      wrapperArgs =
         extraMakeWrapperArgs
-          + " "
-          + extraMakeWrapperLuaCArgs
-          + " "
-          + extraMakeWrapperLuaArgs;
+        + " "
+        + extraMakeWrapperLuaCArgs 
+        + " "
+        + extraMakeWrapperLuaArgs;
     };
 
     isCustomAppName = appName != null && appName != "nvim";
